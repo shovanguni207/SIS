@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap">
+  <link rel="stylesheet" href="sister.css">
+</head>
+<body>
+  <div class="glow" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+  </div>
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+
+  <button class="sound" id="sound" type="button" aria-label="Mute sound" aria-pressed="false">&#128266;</button>
+
+  <main>
+    <!-- Screen 1: candles -->
+    <section class="screen" id="intro">
+      <p class="eyebrow">A little something for you</p>
+      <h1 id="title">Happy Birthday</h1>
+
+      <button class="cake-btn" id="cake" type="button" aria-label="Blow out the candles">
+        <svg viewBox="0 0 200 170" aria-hidden="true">
+          <ellipse cx="100" cy="158" rx="88" ry="9" fill="#e9c9bd"/>
+          <rect x="22" y="104" width="156" height="50" rx="12" fill="#ffb3a1"/>
+          <rect x="40" y="62" width="120" height="46" rx="12" fill="#ffd0c2"/>
+          <path d="M40 78 q10 14 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 v-6 h-120z" fill="#fff6f0"/>
+          <path d="M22 120 q10 14 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t16 0 v-8 h-156z" fill="#fff6f0"/>
+          <g fill="#a78bfa">
+            <rect x="66" y="40" width="9" height="24" rx="3"/>
+            <rect x="96" y="36" width="9" height="28" rx="3" fill="#ff7a59"/>
+            <rect x="126" y="40" width="9" height="24" rx="3"/>
+          </g>
+          <g class="flames">
+            <ellipse class="flame" cx="70.5" cy="30" rx="5" ry="9" fill="#ffc94d"/>
+            <ellipse class="flame f2" cx="100.5" cy="26" rx="5" ry="9" fill="#ffc94d"/>
+            <ellipse class="flame f3" cx="130.5" cy="30" rx="5" ry="9" fill="#ffc94d"/>
+          </g>
+        </svg>
+      </button>
+
+      <p class="hint" id="introHint">Make a wish, then tap the cake</p>
+    </section>
+
+    <!-- Screen 2: winding trail of chapters -->
+    <section class="screen" id="map" hidden>
+      <p class="eyebrow">Your birthday adventure</p>
+      <h2 class="map-title">Unlock each chapter</h2>
+      <p class="sub" id="mapSub"></p>
+      <div class="trail" id="trail"></div>
+      <button class="link" id="resetBtn" type="button">Start over</button>
+    </section>
+
+    <!-- Screen 3: a game -->
+    <section class="screen" id="game" hidden>
+      <p class="chapter-label" id="gameLabel"></p>
+      <h2 class="game-title" id="gameTitle"></h2>
+      <p class="game-hint" id="gameHint"></p>
+      <div class="game-area" id="gameArea"></div>
+      <p class="status" id="gameStatus" aria-live="polite"></p>
+      <div class="game-actions">
+        <button class="btn ghost" id="gameBack" type="button">Back to map</button>
+        <button class="btn" id="skip" type="button" hidden>Skip this one</button>
+      </div>
+    </section>
+
+    <!-- Screen 4: reasons -->
+    <section class="screen" id="story" hidden>
+      <div class="story-top">
+        <button class="btn ghost small" id="mapBtn" type="button">&larr; Map</button>
+      </div>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      <p class="chapter-label" id="chapterLabel"></p>
+
+      <article class="card" id="card" aria-live="polite">
+        <p class="emoji" id="emoji" aria-hidden="true"></p>
+        <p class="small" id="small"></p>
+        <p class="text" id="text"></p>
+        <div class="letter" id="letter" hidden></div>
+      </article>
+
+      <div class="nav">
+        <button class="btn ghost" id="back" type="button">Back</button>
+        <button class="btn" id="next" type="button">Next</button>
+      </div>
+      <p class="tip" id="tip">Tap Next, use the arrow keys, or swipe</p>
+    </section>
+    <!-- Screen 5: the finale (her reason, the cake, the wish slices) -->
+    <section class="screen" id="finale" hidden>
+      <!-- a: her own reason -->
+      <div class="f-step" id="fReason" hidden>
+        <p class="emoji" aria-hidden="true">&#9997;&#65039;</p>
+        <h2 class="game-title" id="fReasonTitle"></h2>
+        <p class="game-hint" id="fReasonPrompt"></p>
+        <textarea id="fReasonInput" maxlength="280" rows="4" aria-label="Your reason"></textarea>
+        <p class="f-count" id="fCount">0 / 280</p>
+        <button class="btn" id="fReasonGo" type="button" disabled>Add my reason</button>
+        <button class="link" id="fReasonSkip" type="button">Skip for now</button>
+      </div>
+
+      <!-- b: blow out the cake, then look from above and pick a slice -->
+      <div class="f-step" id="fCake" hidden>
+        <h2 class="game-title" id="fCakeTitle"></h2>
+        <p class="game-hint" id="fCakeHint"></p>
+        <div class="f-stage" id="fStage">
+          <canvas id="fCanvas" width="330" height="330" aria-hidden="true"></canvas>
+          <div id="fA11y">
+            <button class="sr-only" id="fCakeBtn" type="button">Blow out the candles</button>
+          </div>
+        </div>
+        <p class="status" id="fStatus" aria-live="polite"></p>
+        <div class="f-actions">
+          <button class="btn" id="fMic" type="button">&#127908; Blow into the mic</button>
+          <button class="link" id="fTap" type="button">or tap the cake</button>
+        </div>
+      </div>
+
+      <!-- c: her reason and her wish -->
+      <div class="f-step" id="fDone" hidden>
+        <p class="chapter-label">Happy birthday</p>
+        <article class="card f-card" id="fReasonCard" hidden>
+          <p class="small" id="fDoneNum"></p>
+          <p class="text" id="fDoneReason"></p>
+        </article>
+        <article class="card f-card">
+          <p class="emoji" id="fWishEmoji" aria-hidden="true"></p>
+          <p class="small">Your wish</p>
+          <p class="text" id="fWishTitle"></p>
+          <p class="f-note" id="fWishNote"></p>
+          <p class="f-note f-redeem" id="fRedeem"></p>
+        </article>
+        <p class="tip" id="fPreviewNote" hidden>Preview only. Nothing was saved.</p>
+        <div class="nav">
+          <button class="btn ghost" id="fBackMap" type="button">Back to map</button>
+          <button class="btn" id="fShare" type="button">Send it to me</button>
+        </div>
+        <p class="status" id="fShareMsg" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="sister.js"></script>
+</body>
+</html>
