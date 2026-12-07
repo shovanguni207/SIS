@@ -140,7 +140,7 @@
   // Game 6 (secret word). Accepts any answer in the list, ignoring capital letters.
   var CODE = {
     question: "Type the secret word only the two of us know.",
-    answers: ["sister", "sis"],
+    answers: ["Kanye West" , "kanye west" , "Kanye west" , "kanye West"],
     hint: "It is what I call you when I am being sappy."
   };
   // Secret cheat code: type this anywhere (or into the secret word box) to unlock everything.
